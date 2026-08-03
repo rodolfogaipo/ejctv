@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>EJC TV — App do Criador</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EJC TV">
+<meta name="theme-color" content="#5e1b1e">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(160deg,#3a0e11 0%,#5e1b1e 55%,#7b2d26 100%);
+    color:#f7f0e3;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .card{
+    max-width:420px; width:100%;
+    text-align:center;
+  }
+  .logo{
+    width:96px; height:96px; border-radius:22px; margin:0 auto 18px;
+    box-shadow:0 8px 30px rgba(0,0,0,.4);
+  }
+  h1{ font-size:1.5rem; margin:0 0 6px; }
+  p.sub{ color:#e7d2ac; font-size:.92rem; margin:0 0 30px; }
+  a.btn{
+    display:block; text-decoration:none;
+    background:#fff; color:#3a0e11;
+    border-radius:14px; padding:18px 20px; margin-bottom:14px;
+    font-weight:600; font-size:1.02rem;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+    transition:transform .15s ease;
+  }
+  a.btn:active{ transform:scale(.97); }
+  a.btn .emoji{ font-size:1.4rem; display:block; margin-bottom:6px; }
+  a.btn small{ display:block; font-weight:400; color:#6b6b68; font-size:.78rem; margin-top:4px; }
+  a.btn.secondary{ background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.25); }
+  a.btn.secondary small{ color:#e7d2ac; }
+  #installBtn{
+    display:none; width:100%; margin-top:6px; padding:14px;
+    background:#c7a464; color:#3a0e11; border:none; border-radius:14px;
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:.95rem; cursor:pointer;
+  }
+  .hint{ font-size:.74rem; color:#d9c6a0; margin-top:22px; line-height:1.5; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="icon-512.png" alt="EJC TV">
+    <h1>EJC TV</h1>
+    <p class="sub">App do criador — roteiro e imagens em um só lugar</p>
+
+    <a class="btn" href="roteiro.html">
+      <span class="emoji">📅</span>
+      Roteiro editorial
+      <small>Legendas prontas, texto do assunto e campos para copiar — Jul a Dez 2026</small>
+    </a>
+
+    <a class="btn secondary" href="gerador.html">
+      <span class="emoji">🎨</span>
+      Gerador de imagens
+      <small>Monta a arte (capa, cartão, slide, CTA) e baixa o PNG pronto</small>
+    </a>
+
+    <a class="btn secondary" href="video.html">
+      <span class="emoji">🎬</span>
+      Gerador de vídeos
+      <small>Modelos animados, cortar vídeo e teleprompter pra falar com o seguidor</small>
+    </a>
+
+    <button id="installBtn">📲 Instalar no celular</button>
+
+    <p class="hint">Dica: abra o roteiro do dia, copie os campos, cole no Gerador de imagens e baixe a arte. No Android/Chrome use o botão acima ou o menu "Adicionar à tela inicial". No iPhone: toque em Compartilhar → "Adicionar à Tela de Início".</p>
+  </div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = 'block';
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.style.display = 'none';
+});
+</script>
+</body>
+</html>
